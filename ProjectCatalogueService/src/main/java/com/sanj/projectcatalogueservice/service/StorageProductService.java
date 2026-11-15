@@ -32,7 +32,7 @@ public class StorageProductService implements IProductService {
         // Convert ProductDto to Product entity
         Product product = fromDto(request);
         //check category exists
-        product.setCategory(findOrCreateCategory(request.getCategory()));
+        product.setCategory(findOrCreateCategory(product.getCategory()));
         product.setCreatedAt(new Date());
         product.setLasUpdatedAt(new Date());
         // Save the product to the database
