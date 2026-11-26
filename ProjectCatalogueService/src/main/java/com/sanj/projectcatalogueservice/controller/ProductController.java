@@ -55,6 +55,20 @@ public class ProductController {
         return ResponseEntity.ok(updatedProduct);
     }
 
+    @PatchMapping("/products/{id}")
+    public ResponseEntity<Product> patchProduct(@PathVariable long id, @RequestBody ProductDto request) {
+        // Only the fields present in the request change; omitted fields keep their current value
+        if (request.getCategory() != null
+                && (request.getCategory().getName() == null || request.getCategory().getName().isBlank())) {
+            return ResponseEntity.badRequest().build();
+        }
+        Product patchedProduct = productService.patchProduct(id, request);
+        if (patchedProduct == null) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(patchedProduct);
+    }
+
     @GetMapping("/products/{id}/pitch")
     public ResponseEntity<ProductPitchDto> generatePitch(@PathVariable long id) {
         if(id <= 0) {

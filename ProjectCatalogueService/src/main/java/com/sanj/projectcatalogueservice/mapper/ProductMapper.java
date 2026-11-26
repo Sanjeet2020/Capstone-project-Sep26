@@ -43,6 +43,13 @@ public class ProductMapper {
         if (patch.getImageUrl() != null) {
             existing.setImageUrl(patch.getImageUrl());
         }
+        if (patch.getCategory() != null) {
+            Category category = new Category();
+            category.setName(patch.getCategory().getName());
+            category.setDescription(patch.getCategory().getDescription());
+            category.setState(State.ACTIVE);
+            existing.setCategory(category);
+        }
         return existing;
     }
 

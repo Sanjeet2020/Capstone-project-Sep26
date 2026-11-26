@@ -12,4 +12,6 @@ public interface IProductService {
     boolean deleteProduct(long id);
 
     Product updateProduct(long id, ProductDto request);
+
+    Product patchProduct(long id, ProductDto request);
 }

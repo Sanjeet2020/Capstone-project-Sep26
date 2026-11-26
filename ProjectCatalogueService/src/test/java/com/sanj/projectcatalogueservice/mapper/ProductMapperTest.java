@@ -1,5 +1,6 @@
 package com.sanj.projectcatalogueservice.mapper;
 
+import com.sanj.projectcatalogueservice.dto.CategoryDto;
 import com.sanj.projectcatalogueservice.dto.ProductDto;
 import com.sanj.projectcatalogueservice.model.Category;
 import com.sanj.projectcatalogueservice.model.Product;
@@ -128,5 +129,47 @@ public class ProductMapperTest {
 
         assertEquals("Lipstick", updated.getName());
         assertEquals("beauty", updated.getCategory().getName());
+    }
+
+    @Test
+    public void whenCategoryPatched_thenCategoryIsReplaced() {
+        ProductMapper mapper = new ProductMapper();
+        Category category = new Category();
+        category.setName("beauty");
+        category.setDescription("Beauty products");
+        product.setCategory(category);
+
+        CategoryDto categoryPatch = new CategoryDto();
+        categoryPatch.setName("skincare");
+        categoryPatch.setDescription("Skin products");
+        ProductDto patch = new ProductDto();
+        patch.setCategory(categoryPatch);
+
+        Product updated = mapper.applyPatch(product, patch);
+
+        assertEquals("skincare", updated.getCategory().getName());
+        assertEquals("Skin products", updated.getCategory().getDescription());
+    }
+
+    @Test
+    public void whenScalarsAndCategoryPatched_thenAllAreApplied() {
+        ProductMapper mapper = new ProductMapper();
+        Category category = new Category();
+        category.setName("beauty");
+        product.setCategory(category);
+
+        CategoryDto categoryPatch = new CategoryDto();
+        categoryPatch.setName("skincare");
+        categoryPatch.setDescription("Skin products");
+        ProductDto patch = new ProductDto();
+        patch.setName("Serum");
+        patch.setPrice(new BigDecimal("15.00"));
+        patch.setCategory(categoryPatch);
+
+        Product updated = mapper.applyPatch(product, patch);
+
+        assertEquals("Serum", updated.getName());
+        assertEquals(new BigDecimal("15.00"), updated.getPrice());
+        assertEquals("skincare", updated.getCategory().getName());
     }
 }

@@ -1,6 +1,7 @@
 package com.sanj.projectcatalogueservice.service;
 
 import com.sanj.projectcatalogueservice.dto.ProductDto;
+import com.sanj.projectcatalogueservice.mapper.ProductMapper;
 import com.sanj.projectcatalogueservice.model.Category;
 import com.sanj.projectcatalogueservice.model.Product;
 import com.sanj.projectcatalogueservice.model.enums.State;
@@ -16,10 +17,13 @@ public class StorageProductService implements IProductService {
 
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
+    private final ProductMapper productMapper;
 
-    public StorageProductService(ProductRepository productRepository, CategoryRepository categoryRepository) {
+    public StorageProductService(ProductRepository productRepository, CategoryRepository categoryRepository,
+                                 ProductMapper productMapper) {
         this.productRepository = productRepository;
         this.categoryRepository = categoryRepository;
+        this.productMapper = productMapper;
     }
 
     @Override
@@ -35,6 +39,7 @@ public class StorageProductService implements IProductService {
         product.setCategory(findOrCreateCategory(product.getCategory()));
         product.setCreatedAt(new Date());
         product.setLasUpdatedAt(new Date());
+        product.setState(State.ACTIVE);
         // Save the product to the database
         Product savedProduct = productRepository.save(product);
         return savedProduct;
@@ -65,6 +70,21 @@ public class StorageProductService implements IProductService {
             return productRepository.save(product);
         }
         return null;
+    }
+
+    @Override
+    public Product patchProduct(long id, ProductDto request) {
+        Product product = productRepository.findById(id).orElse(null);
+        if (product == null || product.getState() == State.INACTIVE) {
+            return null;
+        }
+
+        Product patched = productMapper.applyPatch(product, request);
+        if (request.getCategory() != null) {
+            patched.setCategory(findOrCreateCategory(patched.getCategory()));
+        }
+        patched.setLasUpdatedAt(new Date());
+        return productRepository.save(patched);
     }
 
     private Category findOrCreateCategory(Category category) {
