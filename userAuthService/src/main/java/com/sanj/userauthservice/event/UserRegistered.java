@@ -1,4 +1,4 @@
-package dev.kunal.userauthservice.events;
+package com.sanj.userauthservice.event;
 
 import java.time.Instant;
 

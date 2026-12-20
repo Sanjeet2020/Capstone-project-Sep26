@@ -1,6 +1,6 @@
-package dev.kunal.userauthservice.controller;
+package com.sanj.userauthservice.controller;
 
-import dev.kunal.userauthservice.service.JwtService;
+import com.sanj.userauthservice.service.JwtService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
